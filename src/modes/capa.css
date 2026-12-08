@@ -1,0 +1,371 @@
+/* A capa do caderno: o cartão com a etiqueta, a estante ao lado e a jornada na folha quadriculada */
+
+.mesa {
+  display: grid;
+  gap: var(--e-5);
+  align-items: center;
+  padding: var(--e-3) 0 var(--e-5);
+}
+
+@media (min-width: 960px) {
+  .mesa {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: calc(100vh - 9rem);
+  }
+}
+
+/* ---------- O cartão da capa ---------- */
+
+.capa-atlas {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 22rem;
+  padding: var(--e-5) calc(9% + 3rem) var(--e-6) calc(34px + 8%);
+  border-radius: 10px 22px 22px 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--lilas-claro), #e7dbf4 60%, var(--lilas-claro));
+  box-shadow: var(--sombra-alta);
+  rotate: -1.2deg;
+}
+
+@media (min-width: 960px) {
+  .capa-atlas {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.capa-atlas__estampa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.32;
+}
+
+/* A espiral: argolas sobre a faixa da lombada */
+.capa-atlas__espiral {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  background:
+    radial-gradient(
+        circle at 17px 50%,
+        var(--papel) 0 6px,
+        var(--tinta-suave) 6px 8px,
+        transparent 8.5px
+      )
+      0 0 / 34px 30px repeat-y,
+    #c7b5e3;
+  border-right: 2px dashed rgb(75 46 131 / 0.25);
+}
+
+.capa-atlas__elastico {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 9%;
+  width: 22px;
+  background: var(--roxo);
+  box-shadow: 2px 0 6px rgb(0 0 0 / 0.2);
+}
+
+/* A etiqueta colada, pautada, com o nome e o lema */
+.capa-atlas__etiqueta {
+  position: relative;
+  padding: var(--e-4) var(--e-4) var(--e-3);
+  background:
+    repeating-linear-gradient(transparent 0 1.95rem, var(--pauta) 1.95rem 2rem) 0 3.2rem,
+    var(--papel-folha);
+  border: 2px solid var(--lilas);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+  rotate: 1.5deg;
+}
+
+.capa-atlas__etiqueta h1 {
+  margin: 0.1rem 0 0.2rem;
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+  line-height: 1;
+}
+
+.capa-atlas__lema {
+  margin: 0;
+  color: var(--lilas-tinta);
+  font: 600 1.6rem / 1.25 var(--fonte-mao);
+}
+
+.capa-atlas__lema span,
+.capa-atlas__postit span {
+  display: block;
+}
+
+.capa-atlas__postit {
+  position: absolute;
+  right: calc(9% + 2.5rem);
+  bottom: var(--e-3);
+  max-width: 14rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: var(--postit);
+  box-shadow: var(--sombra);
+  rotate: 3deg;
+  color: var(--tinta);
+  font: 700 1.35rem / 1.15 var(--fonte-mao);
+}
+
+/* Fita adesiva, na etiqueta e nos cantos da folha da jornada */
+.capa-fita {
+  position: absolute;
+  width: 74px;
+  height: 22px;
+  background: rgb(217 203 239 / 0.85);
+}
+
+.capa-fita--etiqueta {
+  left: -18px;
+  top: -8px;
+  rotate: -32deg;
+}
+
+.capa-fita--canto-e {
+  left: -14px;
+  top: 6px;
+  rotate: -38deg;
+}
+
+.capa-fita--canto-d {
+  right: -14px;
+  top: 6px;
+  rotate: 38deg;
+}
+
+/* ---------- A jornada na folha quadriculada ---------- */
+
+.jornada-folha {
+  position: relative;
+  padding: var(--e-5) var(--e-5) var(--e-5);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--papel-folha);
+  box-shadow: var(--sombra);
+}
+
+.jornada-folha h2 {
+  margin: 0;
+  color: var(--roxo);
+  font: 700 2.8rem / 1 var(--fonte-mao);
+}
+
+.jornada-folha__sub {
+  max-width: 44rem;
+  margin: var(--e-1) 0 var(--e-4);
+  color: var(--tinta-suave);
+}
+
+.jornada-folha__corpo {
+  display: grid;
+  gap: var(--e-4);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .jornada-folha__corpo {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.jornada-folha__mapa {
+  margin: 0;
+}
+
+.jornada-folha__abas {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada sessão é uma aba de fichário, com a cor da sessão na borda */
+.aba-sessao {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  border-left: 10px solid var(--cor);
+  border-radius: 0 12px 12px 0;
+  background: var(--papel-folha);
+  box-shadow: var(--sombra);
+}
+
+.aba-sessao--0,
+.aba-sessao--4 {
+  --cor: var(--aba-rosa);
+}
+
+.aba-sessao--1 {
+  --cor: var(--postit);
+}
+
+.aba-sessao--2 {
+  --cor: var(--lilas-claro);
+}
+
+.aba-sessao--3 {
+  --cor: var(--aba-verde);
+}
+
+.aba-sessao__numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background: var(--cor);
+  font: 700 1.4rem var(--fonte-mao);
+}
+
+.aba-sessao__texto {
+  display: grid;
+}
+
+.aba-sessao__texto a,
+.aba-sessao__titulo {
+  color: var(--roxo);
+  font: 700 1.5rem / 1.1 var(--fonte-mao);
+}
+
+.aba-sessao__titulo {
+  color: var(--tinta-suave);
+}
+
+.aba-sessao small {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.aba-sessao--breve {
+  background: var(--papel-2);
+  box-shadow: none;
+}
+
+@media (max-width: 639px) {
+  .capa-atlas {
+    min-height: 0;
+    padding: var(--e-4) calc(9% + 2rem) 6.5rem calc(34px + 1rem);
+  }
+
+  .capa-atlas__etiqueta {
+    padding: var(--e-3);
+  }
+
+  .capa-atlas__lema {
+    font-size: 1.35rem;
+  }
+
+  .capa-atlas__postit {
+    right: calc(9% + 1.75rem);
+    font-size: 1.2rem;
+  }
+
+  .jornada-folha {
+    padding: var(--e-4) var(--e-3);
+  }
+}
+
+/* ---------- Os cadernos lado a lado, empilhados no celular ---------- */
+
+.estante {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 639px) {
+  .estante {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
+
+.fichario {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: 1rem;
+  transition: transform 160ms ease;
+}
+
+.fichario:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  color: var(--tinta);
+}
+
+.fichario:focus-visible {
+  outline-offset: 6px;
+}
+
+.fichario__etiqueta {
+  position: absolute;
+  left: 14%;
+  right: 22%;
+  top: 38%;
+  display: grid;
+  justify-items: center;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-2);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.fichario__numero {
+  color: var(--folha-tinta);
+  font-size: var(--tipo-p);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fichario__titulo {
+  font-family: var(--fonte-mao);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: normal;
+  color: var(--roxo);
+}
+
+/* Fichário 3D: o canvas cobre o desenho plano, com folga para inclinar */
+.fichario__3d {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+}
+
+.fichario--3d .capa-fichario,
+.fichario--3d .fichario__etiqueta {
+  opacity: 0;
+}
+
+.fichario--3d,
+.fichario--3d:hover {
+  transform: none;
+}

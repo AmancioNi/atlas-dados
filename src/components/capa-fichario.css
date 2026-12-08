@@ -1,0 +1,78 @@
+.capa-fichario {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.f-capa {
+  fill: var(--papel-capa);
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.f-sombra {
+  fill: rgb(43 33 64 / 0.12);
+}
+
+.f-lilas {
+  fill: var(--lilas);
+}
+
+.f-lilas-claro {
+  fill: var(--lilas-claro);
+}
+
+.f-roxo {
+  fill: var(--roxo);
+}
+
+.f-mostarda {
+  fill: var(--mostarda);
+}
+
+.f-papel {
+  fill: var(--papel);
+}
+
+.f-folha {
+  fill: var(--folha);
+}
+
+.f-nervura {
+  fill: none;
+  stroke: var(--folha-tinta);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+
+.f-elastico {
+  fill: var(--lilas);
+}
+
+.f-costura {
+  fill: none;
+  stroke: var(--lilas-claro);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.f-lombada {
+  fill: var(--lilas);
+  opacity: 0.7;
+}
+
+.f-argola {
+  fill: var(--lilas);
+  stroke: var(--roxo);
+  stroke-width: 1;
+}
+
+/* Caderno 2: mesma capa, elástico e lombada verde-folha */
+.fichario--2 .f-elastico,
+.fichario--2 .f-lombada {
+  fill: var(--folha);
+}
+
+.fichario--2 .f-costura {
+  stroke: var(--papel-2);
+}

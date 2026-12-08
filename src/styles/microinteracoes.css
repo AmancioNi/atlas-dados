@@ -1,0 +1,85 @@
+/*
+ * Microinterações (Fase 9): leves, só em CSS e de até 200 ms. Usam as
+ * propriedades `translate`, `rotate` e `scale`, que somam ao `transform`
+ * de cada peça em vez de trocá-lo. O que reage ao mouse também reage ao
+ * foco do teclado. Com movimento reduzido, nada disto vale.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Botões afundam ao clicar */
+  button,
+  .botao {
+    transition: translate 80ms ease;
+  }
+
+  button:not(:disabled):active,
+  .botao:active {
+    translate: 0 2px;
+  }
+
+  /* Abas do sumário e da jornada saltam um pouco */
+  .sumario__aba:focus-visible {
+    translate: 3px 0;
+  }
+
+  .aba-sessao {
+    transition: translate 150ms ease;
+  }
+
+  .aba-sessao:hover,
+  .aba-sessao:focus-within {
+    translate: 4px 0;
+  }
+
+  .aba:focus-visible {
+    margin-left: -3px;
+  }
+
+  /* Post-its se inclinam */
+  .postit,
+  .cena__folhinha,
+  .capa-atlas__postit {
+    transition: rotate 180ms ease;
+  }
+
+  .postit:hover,
+  .cena__folhinha:hover,
+  .capa-atlas__postit:hover {
+    rotate: -1.5deg;
+  }
+
+  /* A ficha escolhida no "Experimente" assenta com um balanço */
+  .sim__opcao[aria-pressed='true'] {
+    animation: assentar 200ms ease-out;
+  }
+
+  /* A alternativa respondida carimba */
+  .licao__alternativa--carimbo {
+    animation: carimbar 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+}
+
+@keyframes assentar {
+  0% {
+    rotate: -3deg;
+    translate: 0 -3px;
+  }
+
+  60% {
+    rotate: 1.5deg;
+  }
+
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+
+@keyframes carimbar {
+  0% {
+    scale: 1.08;
+  }
+
+  100% {
+    scale: 1;
+  }
+}

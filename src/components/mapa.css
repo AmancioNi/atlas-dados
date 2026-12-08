@@ -1,0 +1,107 @@
+.mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--fonte-texto);
+}
+
+.mapa__bloco rect {
+  fill: var(--papel);
+  stroke: var(--tinta-suave);
+  stroke-width: 2;
+}
+
+.mapa__bloco--transversal rect {
+  fill: var(--papel-2);
+  stroke-dasharray: 8 6;
+}
+
+.mapa__texto {
+  fill: var(--tinta);
+  font-weight: 600;
+}
+
+.mapa__texto--forte {
+  font-family: var(--fonte-mao);
+  font-weight: 700;
+  fill: var(--roxo);
+}
+
+.mapa__bloco--destaque rect {
+  fill: var(--lilas-claro);
+  stroke: var(--roxo);
+  stroke-width: 5;
+}
+
+/* Etapas que acendem por passo (exemplo do pedido) */
+.mapa__bloco[data-acende].acesa rect {
+  fill: var(--lilas-claro);
+  stroke: var(--lilas-tinta);
+  stroke-width: 3;
+}
+
+.mapa__bloco[data-acende].atual rect,
+.mapa__bloco--acesa rect {
+  fill: #f6dfa9;
+  stroke: var(--roxo);
+  stroke-width: 6;
+}
+
+.mapa__seta {
+  stroke: var(--lilas-tinta);
+  stroke-width: 3;
+}
+
+.mapa__ponta {
+  fill: var(--lilas-tinta);
+}
+
+.mapa__marca {
+  fill: var(--mostarda);
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.mapa__marca-numero {
+  fill: var(--tinta);
+  font-weight: 700;
+}
+
+.mapa__marca-rotulo {
+  fill: var(--tinta);
+  font-weight: 600;
+}
+
+.mapa__marca-grupo--breve .mapa__marca {
+  fill: var(--papel);
+  stroke-dasharray: 4 3;
+}
+
+.mapa__link:hover .mapa__marca,
+.mapa__link:focus-visible .mapa__marca {
+  fill: var(--lilas-claro);
+  stroke: var(--roxo);
+  stroke-width: 4;
+}
+
+.mapa__link:focus-visible {
+  outline: 3px solid var(--foco);
+}
+
+.mapa__aqui-anel {
+  fill: none;
+  stroke: var(--roxo);
+  stroke-width: 4;
+}
+
+.mapa__aqui-ponto {
+  fill: var(--roxo);
+}
+
+.mapa__aqui-texto {
+  fill: var(--roxo);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--papel);
+  stroke-width: 5px;
+}

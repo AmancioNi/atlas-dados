@@ -1,0 +1,20 @@
+.glitchavel {
+  position: relative;
+}
+
+.glitch__copia {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  white-space: inherit;
+}
+
+.glitch__copia--a {
+  color: var(--lilas);
+}
+
+.glitch__copia--b {
+  color: var(--folha);
+}

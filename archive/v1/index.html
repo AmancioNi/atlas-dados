@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="Uma jornada visual pelos fundamentos de arquitetura de dados, Data Warehouse, modelagem, integração e processamento distribuído.">
+  <title>Atlas de Dados — do registro à decisão</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c7f56d'/%3E%3Cpath d='M9 29 20 9l11 20M14 23h12' stroke='%23101411' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=20261118-standing1"><link rel="stylesheet" href="story.css?v=20261118-standing1">
+  <script defer src="content.js?v=20261118-standing1"></script><script defer src="app.js?v=20261118-standing1"></script><script defer src="story.js?v=20261118-standing1"></script>
+  <link rel="stylesheet" href="explore.css?v=standing1"><script defer src="explore.js?v=standing1"></script>
+</head>
+<body>
+  <a class="skip" href="#jornada">Pular para o conteúdo</a>
+  <div id="cursor" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
+  <div class="reading-progress" aria-hidden="true"><i id="progress"></i></div>
+  <header class="topbar">
+    <a href="#inicio" class="brand" aria-label="Atlas de Dados, início"><span class="brand-icon">A<span>·</span></span><span>ATLAS<span class="brand-sub">DE DADOS</span></span></a>
+    <nav aria-label="Navegação principal"><a href="#historia">A jornada</a><a href="#laboratorio">Laboratório</a><a href="#biblioteca">Biblioteca</a></nav>
+    <div class="header-actions"><button class="icon-button" id="search-open" aria-label="Buscar um conceito">⌕</button><button class="icon-button" id="motion-toggle" aria-pressed="false" title="Reduzir movimento" aria-label="Reduzir movimento">◉</button><button class="outline small" id="present-open">Apresentar <span>↗</span></button></div>
+  </header>
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> V1 · CADERNO INTERATIVO · ENGENHARIA DE DADOS</p>
+        <h1>Todo dado<br>tem uma<br><em>jornada.</em></h1>
+        <p class="hero-description">Do primeiro registro à próxima decisão.<br>Explore as conexões entre negócio, arquitetura<br class="desktop"> e tecnologia — uma camada de cada vez.</p>
+        <a class="primary" href="#jornada">Começar a explorar <span>↗</span></a>
+        <div class="hero-meta"><span><b>02</b> encontros</span><span><b>12</b> capítulos</span><span><b>01</b> história conectada</span></div>
+      </div>
+      <div class="hero-art"><div class="scene-label"><span>FIG. 001</span><span>UM SISTEMA, MUITAS PERSPECTIVAS</span></div><canvas id="data-scene" aria-label="Escultura tridimensional de blocos de dados; alterne entre superfície e malha usando o controle abaixo" role="img"></canvas><div class="scene-controls"><label for="wireframe">SUPERFÍCIE</label><input id="wireframe" type="range" min="0" max="100" value="0" aria-label="Transformar a escultura em wireframe"><label for="wireframe">WIREFRAME</label></div><p class="scene-hint">Mova o cursor. Revele a estrutura.</p></div>
+      <div class="hero-bottom"><span>ROLE PARA DESCOBRIR <span class="scroll-arrow">↓</span></span><span>NEGÓCIO → DADOS → CONHECIMENTO</span></div>
+    </section>
+    <section id="jornada" class="journey section-pad">
+      <div class="section-heading reveal"><p class="eyebrow">O MAPA DA CONVERSA</p><h2>Duas sessões.<br><span class="muted">Uma visão conectada.</span></h2><p>Primeiro, entenda por que e como organizar os dados.<br>Depois, descubra como integrar, armazenar e processar.</p></div>
+      <div class="session-cards">
+        <a class="session-card reveal" href="#por-que" data-session-jump="1"><div class="card-top"><span class="pill">SESSÃO 01</span><span>19 NOV · 90 MIN</span></div><h3>Do negócio<br>ao modelo.</h3><p>Data Warehouse, camadas, normalização,<br>fatos, dimensões e histórico.</p><div class="card-bottom"><span>06 capítulos · contextualização + prática</span><span class="circle-arrow">↗</span></div><span class="session-watermark" aria-hidden="true">01</span></a>
+        <a class="session-card second reveal" href="#retomada" data-session-jump="2"><div class="card-top"><span class="pill">SESSÃO 02</span><span>23 NOV · 90 MIN</span></div><h3>Do modelo<br>ao ecossistema.</h3><p>Domínios, integração, serviços,<br>armazenamento e distribuição.</p><div class="card-bottom"><span>06 capítulos · conexões + aprofundamento</span><span class="circle-arrow">↗</span></div><span class="session-watermark" aria-hidden="true">02</span></a>
+      </div>
+      <div class="case-strip reveal"><span class="case-symbol">↳</span><div><p class="eyebrow">NOSSO FIO CONDUTOR</p><h3>Uma rede de escolas. Muitas perguntas.</h3><p>Secretaria, notas e financeiro registram partes da mesma realidade. Como transformar esses registros em uma visão confiável de matrículas, desempenho e receita?</p></div><span class="case-tag">CASO DIDÁTICO<br>DADOS FICTÍCIOS</span></div>
+    </section>
+    <div class="course-layout"><aside class="chapter-nav" aria-label="Capítulos"><p class="eyebrow">EXPLORAR</p><div class="session-filter" role="group" aria-label="Filtrar por sessão"><button data-filter="all" class="active" aria-pressed="true">Tudo</button><button data-filter="1" aria-pressed="false">01</button><button data-filter="2" aria-pressed="false">02</button></div><nav id="chapter-links"></nav><button id="export-notes" class="text-button">Exportar anotações ↓</button></aside><div id="chapters"></div></div>
+    <section id="laboratorio" class="lab section-pad"><div class="section-heading reveal"><p class="eyebrow">PAUSE. CONECTE. EXPLIQUE.</p><h2>O conhecimento<br>fica quando <em>você conecta.</em></h2><p>Seis situações para discutir. Responda antes de revelar o raciocínio.</p></div><div id="quiz"></div><div class="lab-footer"><span id="quiz-progress" aria-live="polite">0 de 6 situações respondidas</span><button id="quiz-reset" class="text-button">Recomeçar ↺</button></div></section>
+    <section id="biblioteca" class="library section-pad"><div class="section-heading reveal"><p class="eyebrow">PARA CONTINUAR A JORNADA</p><h2>As fontes.<br><span class="muted">E os próximos passos.</span></h2><p>Encontros do time, leituras compartilhadas e documentação técnica.<br>Use os artigos como apoio; valide decisões no contexto do projeto.</p></div><div class="source-filters" role="group" aria-label="Filtrar referências"><button class="active" data-source="all" aria-pressed="true">Todas</button><button data-source="encontro" aria-pressed="false">Encontros</button><button data-source="leitura" aria-pressed="false">Leituras</button><button data-source="oficial" aria-pressed="false">Documentação</button><button data-source="lab" aria-pressed="false">Laboratórios</button></div><div id="sources"></div><p class="source-note">Síntese didática elaborada a partir dos encontros de 06/10 a 03/11 e das referências compartilhadas. Os e-mails originais exigem acesso à caixa de correio. Modelos e dados demonstrativos não representam uma arquitetura canônica validada para um projeto.</p></section>
+  </main>
+  <footer><a href="#inicio" class="brand">A<span class="lime">·</span> ATLAS DE DADOS</a><p>Entender as partes.<br>Enxergar as conexões.</p><a class="text-button" href="#inicio">Voltar ao início ↑</a></footer>
+  <dialog id="search-dialog"><div class="dialog-head"><h2>O que você quer conectar?</h2><button class="close-button" data-close aria-label="Fechar busca">×</button></div><label class="sr-only" for="search-input">Buscar conceitos</label><input id="search-input" type="search" placeholder="Busque por HDFS, dimensão, canônico…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+  <dialog id="presentation"><div class="presentation-bar"><span>ATLAS DE DADOS · MODO APRESENTAÇÃO</span><button data-close class="close-button" aria-label="Sair da apresentação">×</button></div><div id="slide"></div><div class="slide-controls"><button id="slide-prev" class="outline">← Anterior</button><span id="slide-count" aria-live="polite"></span><button id="slide-next" class="primary">Próximo →</button></div><p class="slide-help">Use ← e → para navegar · Esc para sair · Discussão e exemplos nos capítulos</p></dialog>
+  <noscript><p class="noscript">Ative JavaScript para carregar os capítulos e os diagramas interativos. As referências originais continuam disponíveis nos links compartilhados na conversa.</p></noscript>
+</body></html>

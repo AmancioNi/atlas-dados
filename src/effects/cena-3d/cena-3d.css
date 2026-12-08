@@ -1,0 +1,15 @@
+/* O canvas de uma cena 3D cobre o palco; quando a cena termina, some e deixa o desenho plano. */
+.cena-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.cena-3d--fim {
+  opacity: 0;
+}

@@ -1,0 +1,285 @@
+/* O caderno aberto no sumário: folha pautada com furos, margem vermelha e abas na borda */
+
+.sumario {
+  --margem-x: 4.6rem;
+  position: relative;
+  max-width: 60rem;
+  margin: var(--e-4) auto 0;
+  padding: 2.4rem 3rem 2.2rem 6rem;
+  border-radius: 4px 10px 10px 4px;
+  line-height: 2rem;
+  background:
+    linear-gradient(
+      90deg,
+      transparent var(--margem-x),
+      var(--margem) var(--margem-x) calc(var(--margem-x) + 2px),
+      transparent calc(var(--margem-x) + 2px)
+    ),
+    repeating-linear-gradient(transparent 0 1.95rem, var(--pauta) 1.95rem 2rem) 0 0.9rem,
+    var(--papel-folha);
+  box-shadow: var(--sombra);
+}
+
+.sumario__furos {
+  position: absolute;
+  left: 1.6rem;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: radial-gradient(circle, var(--papel) 0 8px, var(--linha) 8px 9px, transparent 9.5px) 0
+    3rem / 18px 9rem repeat-y;
+}
+
+.sumario .etiqueta {
+  margin: 0;
+  line-height: 2rem;
+}
+
+.sumario h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 4rem;
+}
+
+.sumario__descricao {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+}
+
+.sumario__titulo {
+  margin: 0;
+  color: var(--lilas-tinta);
+  font: 700 2.2rem / 2rem var(--fonte-mao);
+  text-decoration: underline wavy var(--mostarda) 2px;
+  text-underline-offset: 8px;
+}
+
+.sumario__lista {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sumario__item {
+  margin-bottom: 2rem;
+  scroll-margin-top: var(--e-5);
+}
+
+/* A linha do sumário: número, título, pontilhado e o número de lições */
+.sumario__linha {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.sumario__numero {
+  min-width: 1.4rem;
+  color: var(--margem-tinta);
+  font: 700 1.9rem / 2rem var(--fonte-mao);
+}
+
+.sumario__titulo-sessao {
+  margin: 0;
+  color: var(--roxo);
+  font: 700 1.9rem / 2rem var(--fonte-mao);
+}
+
+.sumario__pontos {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 3px dotted var(--lilas);
+  translate: 0 -0.35rem;
+}
+
+.sumario__licoes {
+  color: var(--folha-tinta);
+  font: 700 1.5rem / 2rem var(--fonte-mao);
+  white-space: nowrap;
+}
+
+.sumario__detalhe,
+.sumario__cobre,
+.sumario__abrir {
+  margin: 0 0 0 2rem;
+}
+
+.sumario__detalhe {
+  color: var(--tinta-suave);
+}
+
+.sumario__abrir a {
+  font: 700 1.4rem / 2rem var(--fonte-mao);
+}
+
+.sumario__abrir a::after {
+  content: ' →';
+}
+
+/* O que a sessão ainda vai ganhar, anotado à mão na margem da linha */
+.sumario__continua {
+  margin: 0 0 0 2rem;
+  color: var(--folha-tinta);
+  font: 700 1.25rem / 2rem var(--fonte-mao);
+}
+
+.sumario__continua::before {
+  content: '↳ ';
+}
+
+.sumario__item--breve :is(.sumario__titulo-sessao, .sumario__numero, .sumario__licoes) {
+  color: var(--tinta-suave);
+}
+
+/* A dica anotada à mão no canto da folha */
+.sumario__nota {
+  position: absolute;
+  right: 3rem;
+  top: 2.6rem;
+  max-width: 14rem;
+  margin: 0;
+  rotate: -3deg;
+  color: var(--folha-tinta);
+  font: 700 1.35rem / 1.2 var(--fonte-mao);
+}
+
+.sumario__voltar {
+  margin: 0;
+  font: 700 1.4rem / 2rem var(--fonte-mao);
+}
+
+.sumario__voltar a::before {
+  content: '← ';
+}
+
+/* As abas de fichário, uma por sessão, saindo da borda direita */
+.sumario__abas {
+  position: absolute;
+  right: -3.1rem;
+  top: 9rem;
+}
+
+.sumario__abas ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sumario__aba {
+  display: block;
+  padding: 1rem 0.55rem;
+  border-radius: 0 12px 12px 0;
+  background: var(--cor);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  transition: translate 120ms ease;
+}
+
+.sumario__aba:hover {
+  color: var(--tinta);
+  translate: 3px 0;
+}
+
+.sumario__aba--0,
+.sumario__aba--4 {
+  --cor: var(--aba-rosa);
+}
+
+.sumario__aba--1 {
+  --cor: var(--postit);
+}
+
+.sumario__aba--2 {
+  --cor: var(--lilas-claro);
+}
+
+.sumario__aba--3 {
+  --cor: var(--aba-verde);
+}
+
+.sumario__aba--breve {
+  color: var(--tinta-suave);
+}
+
+/* Até a folha ter espaço para a nota e as abas na borda */
+@media (max-width: 66rem) {
+  .sumario {
+    margin-top: 3rem;
+  }
+
+  .sumario__abas {
+    right: auto;
+    left: 6rem;
+    top: auto;
+    bottom: 100%;
+  }
+
+  .sumario__abas ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .sumario__aba {
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px 10px 0 0;
+    writing-mode: horizontal-tb;
+  }
+
+  .sumario__aba:hover {
+    translate: 0 -2px;
+  }
+}
+
+@media (max-width: 48rem) {
+  .sumario {
+    --margem-x: 2.6rem;
+    padding: 1.6rem 1rem 1.6rem 3.4rem;
+  }
+
+  .sumario__furos {
+    left: 0.6rem;
+  }
+
+  .sumario__abas {
+    left: 3.4rem;
+    right: 0.5rem;
+  }
+
+  .sumario__nota {
+    position: static;
+    margin-bottom: 1rem;
+    rotate: 0deg;
+  }
+
+  /* Número e título na mesma linha; as lições, o pontilhado e o resto abaixo */
+  .sumario__linha {
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+  }
+
+  .sumario__titulo-sessao {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sumario__pontos {
+    display: none;
+  }
+
+  .sumario__licoes {
+    flex-basis: 100%;
+    padding-left: 1.9rem;
+  }
+
+  .sumario__detalhe,
+  .sumario__cobre,
+  .sumario__abrir {
+    margin-left: 1.9rem;
+  }
+}

@@ -1,0 +1,273 @@
+/* As simulações do "Experimente" (Fase 6), herdadas do antigo modo estudo. */
+
+.bloco__tabela-rolagem {
+  overflow-x: auto;
+}
+
+.bloco__tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bloco__tabela :is(th, td) {
+  padding: var(--e-2);
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bloco__tabela thead th {
+  color: var(--lilas-tinta);
+}
+
+.bloco__codigo {
+  overflow-x: auto;
+  padding: var(--e-3);
+  background: var(--papel-2);
+  border-radius: var(--raio);
+  font-family: var(--fonte-codigo);
+  font-size: 0.9rem;
+}
+
+.bloco__fonte {
+  margin: var(--e-3) 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.interacao [hidden],
+.quiz [hidden] {
+  display: none !important;
+}
+
+.bloco__explicacoes {
+  display: grid;
+  min-height: 9rem;
+}
+
+.bloco__cenario {
+  grid-area: 1 / 1;
+}
+
+.bloco__cenario p {
+  margin: 0 0 var(--e-1);
+}
+
+.bloco__etapa {
+  color: var(--folha-tinta);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bloco__cenario-titulo {
+  color: var(--roxo);
+  font-size: 1.15rem;
+}
+
+.interacao__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-bottom: var(--e-4);
+}
+
+.interacao__controles .botao,
+.quiz .botao {
+  font: inherit;
+  font-weight: 600;
+  cursor: var(--cursor-clique);
+}
+
+.interacao__controles .botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Exemplos simulados (sessão 1) ---------- */
+
+.sim {
+  display: grid;
+  /* minmax(0, …): o código longo rola dentro do bloco, sem alargar a página */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-3);
+  margin-top: var(--e-3);
+}
+
+.sim h4 {
+  margin: 0;
+}
+
+.sim__escolhas,
+.sim__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.sim__opcao {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--lilas-tinta);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--lilas-tinta);
+  font: inherit;
+  font-weight: 600;
+  cursor: var(--cursor-clique);
+}
+
+.sim__opcao:hover {
+  background: var(--lilas-claro);
+}
+
+.sim__opcao[aria-pressed='true'] {
+  background: var(--lilas-tinta);
+  color: var(--papel);
+}
+
+.sim .botao {
+  font: inherit;
+  font-weight: 600;
+  cursor: var(--cursor-clique);
+}
+
+.sim .botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sim__paineis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--e-3);
+}
+
+.sim__painel {
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.sim__painel p {
+  margin: 0;
+}
+
+.sim__painel .botao {
+  justify-self: start;
+}
+
+.sim__visao {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+}
+
+.sim__visao div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.sim__visao dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sim__valor--diferente {
+  padding: 0 0.4em;
+  border-radius: 0.3em;
+  background: #f6dfa9;
+}
+
+.sim__estoque {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.sim__registro {
+  margin: 0;
+  font-family: var(--fonte-codigo);
+  font-size: 0.85rem;
+}
+
+.sim__registro:empty::before {
+  content: 'Nada ainda.';
+  color: var(--tinta-suave);
+  font-family: var(--fonte-texto);
+}
+
+.sim__resultado p {
+  margin: 0 0 var(--e-1);
+}
+
+.sim__mensagem {
+  color: var(--tinta-suave);
+  font-style: italic;
+}
+
+.sim__cenario {
+  padding: var(--e-2) var(--e-3);
+  border-left: 4px solid var(--lilas);
+  border-radius: var(--raio);
+  background: var(--papel-2);
+}
+
+.sim__cenario--ok {
+  border-left-color: var(--folha);
+}
+
+.sim__cenario--problema {
+  border-left-color: #9a3b3b;
+}
+
+.sim__contagem {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sim__linha--lida > * {
+  background: #f6dfa9;
+}
+
+.sim__barras {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.sim__barra-rotulo {
+  margin: 0 0 var(--e-1);
+}
+
+.sim__barra-trilho {
+  height: 0.9rem;
+  border-radius: 999px;
+  background: var(--papel-2);
+  overflow: hidden;
+}
+
+.sim__barra-preenchida {
+  width: calc(var(--proporcao, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lilas-tinta);
+  transition: width 0.3s ease;
+}
+
+.sim__aviso-ilustrativo {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim__barra-preenchida {
+    transition: none;
+  }
+}
